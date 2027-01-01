@@ -3,6 +3,7 @@ package com.anthonyhilyard.highlighter;
 import com.anthonyhilyard.highlighter.config.HighlighterConfig;
 import com.anthonyhilyard.iceberg.events.client.ItemTooltipEvent;
 import com.anthonyhilyard.iceberg.events.client.NewItemPickupEvent;
+import com.anthonyhilyard.iceberg.mixin.AbstractContainerScreenAccessor;
 import com.anthonyhilyard.iceberg.util.Easing;
 import com.anthonyhilyard.iceberg.util.GuiHelper;
 
@@ -11,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item.TooltipContext;
@@ -101,8 +103,9 @@ public class Highlighter
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.gui.screen() != null && mc.gui.screen() instanceof AbstractContainerScreen)
 			{
-				AbstractContainerScreen<?> invScreen = (AbstractContainerScreen<?>)mc.gui.screen();
-				Slot slot = invScreen.hoveredSlot;
+				AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) mc.gui.screen();
+				SlotWidget slotWidget = mc.getLastInputType().isKeyboard() ? accessor.iceberg$getFocusedSlotWidget() : accessor.iceberg$getHoveredSlot();
+				Slot slot = slotWidget != null ? slotWidget.slot() : null;
 				if (slot != null && slot.getItem() == stack)
 				{
 					clearMark(slot.getContainerSlot());
@@ -111,14 +114,14 @@ public class Highlighter
 		}
 	}
 
-	public static void renderNewItemMark(GuiGraphicsExtractor graphics, Slot slot)
+	public static void renderNewItemMark(GuiGraphicsExtractor graphics, Slot slot, int x, int y)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		if (!mc.player.isCreative())
 		{
 			if (markedSlots.contains(slot.getContainerSlot()) && slot.hasItem())
 			{
-				render(graphics, slot.getItem(), slot.x, slot.y);
+				render(graphics, slot.getItem(), x, y);
 			}
 			else
 			{
