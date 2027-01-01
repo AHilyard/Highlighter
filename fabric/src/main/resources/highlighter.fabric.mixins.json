@@ -3,7 +3,7 @@
 	"package": "com.anthonyhilyard.highlighter.fabric.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"AbstractContainerScreenMixin"
+		"SlotWidgetMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

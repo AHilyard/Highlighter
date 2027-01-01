@@ -33,7 +33,7 @@ subprojects {
 	dependencies {
 		minecraft "net.minecraft:minecraft:$rootProject.minecraftVersion"
 
-		compileOnly files("../libs/Iceberg-26.3-common-1.4.3.jar")
+		compileOnly files("../libs/Iceberg-26.4-common-1.4.4.jar")
 	}
 
 	java {
